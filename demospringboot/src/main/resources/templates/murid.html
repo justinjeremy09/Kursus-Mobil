@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Daftar Murid</title>
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link rel="stylesheet" th:href="@{/css/halaman.css}">
+    <link rel="stylesheet" th:href="@{/css/table.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="navbar-container" th:if="${userLogin != null}">
+    <div class="navbar-top">
+        <span class="welcome">
+            Welcome, <b th:text="${userLogin.nama}"></b>
+        </span>
+        <a th:href="@{/logout}" class="logout">(Logout)</a>
+    </div>
+
+    <div class="navbar-links">
+        <a th:href="@{/person}">Manage Person</a>
+        <a th:href="@{/instruktur}">Manage Instruktur</a>
+        <a th:href="@{/murid}">Manage Murid</a>
+        <a th:href="@{/mobil}">Manage Mobil</a>
+        <a th:href="@{/manual}" class="sub-link">Mobil Manual</a>
+        <a th:href="@{/matic}" class="sub-link">Mobil Matic</a>
+        <a th:href="@{/transaksi}">Manage Transaksi</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+
+    <h2 class="text-center fw-bold mb-4">Daftar Murid</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            Form Murid
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/murid/save}" th:object="${murid}" method="post">
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">ID</label>
+                    <div class="col-sm-10">
+                        <input type="text" th:field="*{id}"
+                               th:readonly="${murid.id != null}"
+                               class="form-control" placeholder="ID Murid" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Nama</label>
+                    <div class="col-sm-10">
+                        <input type="text" th:field="*{nama}" class="form-control" placeholder="Nama Murid" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Alamat</label>
+                    <div class="col-sm-10">
+                        <input type="text" th:field="*{alamat}" class="form-control" placeholder="Alamat Murid" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Simpan</button>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Alamat</th>
+                        <th>Ubah Data</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="m : ${dataMurid}">
+                        <td th:text="${m.id}"></td>
+                        <td th:text="${m.nama}"></td>
+                        <td th:text="${m.alamat}"></td>
+
+                        <td>
+                            <!-- PERBAIKAN DI SINI -->
+                            <a th:href="@{'/murid/edit/' + ${m.id}}"
+                               class="btn btn-warning btn-sm">Edit</a>
+
+                            <a th:href="@{'/murid/delete/' + ${m.id}}"
+                               onclick="return confirm('Yakin ingin menghapus murid ini?')"
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

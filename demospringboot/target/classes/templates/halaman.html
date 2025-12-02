@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Halaman Utama</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/halaman.css}"/>
+</head>
+
+<body>
+
+<div class="navbar-container" th:if="${userLogin != null}">
+    
+    <div class="navbar-top">
+        <span class="welcome">
+            Welcome, <b th:text="${userLogin.nama}">Nama User</b>
+        </span>
+        <a th:href="@{/logout}" class="logout">(Logout)</a>
+    </div>
+
+    <div class="navbar-links">
+        <a th:href="@{/person}">Manage Person</a>
+        <a th:href="@{/instruktur}">Manage Instruktur</a>
+        <a th:href="@{/murid}">Manage Murid</a>
+        <a th:href="@{/mobil}">Manage Mobil</a>
+        <a th:href="@{/manual}" class="sub-link">Mobil Manual</a>
+        <a th:href="@{/matic}" class="sub-link">Mobil Matic</a>
+        <a th:href="@{/transaksi}">Manage Transaksi</a>
+    </div>
+</div>
+
+</body>
+</html>

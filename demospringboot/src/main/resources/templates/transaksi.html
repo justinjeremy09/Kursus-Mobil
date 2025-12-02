@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Transaksi</title>
+
+    <link rel="stylesheet" th:href="@{/css/halaman.css}">
+    <link rel="stylesheet" th:href="@{/css/table.css}">
+    <link rel="stylesheet" th:href="@{/css/form.css}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div class="navbar-container" th:if="${userLogin != null}">
+    <div class="navbar-top">
+        <span>Welcome, <b th:text="${userLogin.nama}"></b></span>
+        <a th:href="@{/logout}" class="logout">(Logout)</a>
+    </div>
+
+    <div class="navbar-links">
+        <a th:href="@{/person}">Manage Person</a>
+        <a th:href="@{/instruktur}">Manage Instruktur</a>
+        <a th:href="@{/murid}">Manage Murid</a>
+        <a th:href="@{/mobil}">Manage Mobil</a>
+        <a th:href="@{/manual}" class="sub-link">Mobil Manual</a>
+        <a th:href="@{/matic}" class="sub-link">Mobil Matic</a>
+        <a th:href="@{/transaksi}">Manage Transaksi</a>
+    </div>
+</div>
+
+<div class="container mt-5">
+
+    <h2 class="text-center fw-bold mb-4">Data Transaksi</h2>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white fw-bold">
+            Form Transaksi
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/transaksi/save}" method="post" th:object="${transaksi}">
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">ID Transaksi</label>
+                    <div class="col-sm-10">
+                        <input type="text" th:field="*{idTransaksi}" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Murid</label>
+                    <div class="col-sm-10">
+                        <select name="muridId" class="form-control" required>
+                            <option value="">-- Pilih Murid --</option>
+                            <option th:each="m : ${muridList}"
+                                    th:value="${m.id}"
+                                    th:text="${m.nama}"
+                                    th:selected="${transaksi.murid != null and transaksi.murid.id == m.id}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Instruktur</label>
+                    <div class="col-sm-10">
+                        <select name="instrukturId" class="form-control" required>
+                            <option value="">-- Pilih Instruktur --</option>
+                            <option th:each="i : ${instrukturList}"
+                                    th:value="${i.id}"
+                                    th:text="${i.nama}"
+                                    th:selected="${transaksi.instruktur != null and transaksi.instruktur.id == i.id}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Mobil</label>
+                    <div class="col-sm-10">
+                        <select name="mobilPlat" class="form-control" required>
+                            <option value="">-- Pilih Mobil --</option>
+
+                            <option th:each="mb : ${mobilList}"
+                                    th:value="${mb.platNomor}"
+                                    th:text="${mb.jenis == 'Manual' ?
+                                              mb.merk + ' (' + mb.platNomor + ') - Manual [' + mb.jumlahGigi + ' gigi, ' + mb.jenisKopling + ']' :
+                                              mb.merk + ' (' + mb.platNomor + ') - Matic [' + mb.modeBerkendara + ']'}"
+                                    th:selected="${transaksi.mobil != null and transaksi.mobil.platNomor == mb.platNomor}">
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <label class="col-sm-2 col-form-label">Jadwal</label>
+                    <div class="col-sm-10">
+                        <input type="datetime-local" th:field="*{jadwal}" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <label class="col-sm-2 col-form-label">Biaya</label>
+                    <div class="col-sm-10">
+                        <input type="number" step="0.01" th:field="*{biaya}" class="form-control" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success">Simpan</button>
+               
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <table class="table table-striped table-bordered table-hover">
+                <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Murid</th>
+                    <th>Instruktur</th>
+                    <th>Mobil</th>
+                    <th>Jadwal</th>
+                    <th>Biaya</th>
+                    <th>Ubah Data</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="t : ${transaksis}">
+                    <td th:text="${t.idTransaksi}"></td>
+                    <td th:text="${t.murid.nama}"></td>
+                    <td th:text="${t.instruktur.nama}"></td>
+                    <td th:text="${t.mobil.jenis == 'Manual' ?
+                                  t.mobil.merk + ' (' + t.mobil.platNomor + ') - Manual [' + t.mobil.jumlahGigi + ' gigi, ' + t.mobil.jenisKopling + ']' :
+                                  t.mobil.merk + ' (' + t.mobil.platNomor + ') - Matic [' + t.mobil.modeBerkendara + ']'}">
+                    </td>
+                    <td th:text="${t.jadwal}"></td>
+                    <td th:text="${#numbers.formatDecimal(t.biaya, 0, 'COMMA', 0, 'POINT')}"></td>
+
+                    <td>
+                        <a th:href="@{|/transaksi/edit/${t.idTransaksi}|}" class="btn btn-warning btn-sm">Edit</a>
+                        <a th:href="@{|/transaksi/delete/${t.idTransaksi}|}"
+                           onclick="return confirm('Hapus transaksi?')"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
